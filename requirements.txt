@@ -1,0 +1,10 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+stripe==12.2.0
+boto3==1.38.23
+Pillow==11.2.1
+numpy==2.2.5
+scipy==1.15.3
+reportlab==4.4.1
+requests==2.32.3
