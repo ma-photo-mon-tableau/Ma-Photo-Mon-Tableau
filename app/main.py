@@ -1,4 +1,5 @@
 import os, io, uuid, json, hmac, hashlib
+import logging
 from datetime import datetime, timezone
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -74,6 +75,7 @@ async def checkout(fullname: str=Form(...), email: str=Form(...), format: str=Fo
             Body=json.dumps(order,ensure_ascii=False).encode(),ContentType="application/json")
         return {"checkout_url":session.url}
     except Exception as e:
+        logging.exception("Erreur lors de la création du checkout Stripe")
         try: storage().delete_object(Bucket=R2_BUCKET,Key=photo_key)
         except: pass
         raise HTTPException(502, "Impossible de préparer le paiement. Vérifiez la configuration du site.")
